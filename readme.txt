@@ -3,8 +3,8 @@ Contributors: rapls
 Tags: copy, notification, analytics, content protection, copy tracking
 Requires at least: 6.3
 Tested up to: 7.1
-Requires PHP: 8.2
-Stable tag: 1.3.19
+Requires PHP: 7.4
+Stable tag: 1.3.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ Deactivate the old plugin afterwards, or you will get two emails per copy.
 6. The dashboard widget: copies in the last 7 days and the most copied posts.
 
 == Changelog ==
+
+= 1.3.20 =
+* Changed: the plugin now runs on PHP 7.4 and later (1.3.19 required PHP 8.2). The code itself is unchanged.
 
 = 1.3.19 =
 * First release.

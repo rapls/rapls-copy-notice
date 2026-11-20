@@ -56,7 +56,7 @@ git clone https://github.com/rapls/rapls-copy-notice.git
 ### 前提条件
 
 - **WordPress 6.3 以上**
-- **PHP 8.2 以上**
+- **PHP 7.4 以上**
 - メールが届くサイト（多くのホスティングでは SMTP プラグインが必要です）
 - 段落の指紋（下記）を記録するには HTTPS
 
@@ -152,7 +152,7 @@ document.addEventListener( 'rapls-cn:copy', function ( e ) {
 ### Requirements
 
 - WordPress 6.3 以上
-- PHP 8.2 以上
+- PHP 7.4 以上
 - 外部ライブラリなし（Composer 不要）
 
 ### Contributing
