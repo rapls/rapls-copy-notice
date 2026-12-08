@@ -56,7 +56,8 @@ class Upsell {
 	}
 
 	/**
-	 * The add-on's page on the author's site, in the admin's language.
+	 * The add-on's page on the author's site, in the admin's language, tagged
+	 * as coming from the plugin's Pro features tab.
 	 *
 	 * @return string
 	 */
@@ -64,6 +65,7 @@ class Upsell {
 		$url = 0 === strpos( (string) get_user_locale(), 'ja' )
 			? 'https://raplsworks.com/rapls-copy-notice-pro-ja/'
 			: 'https://raplsworks.com/rapls-copy-notice-pro-en/';
+		$url = self::utm_url( $url, 'settings', 'pro-page' );
 
 		/**
 		 * Filters the link to the Pro add-on's page.
@@ -71,6 +73,29 @@ class Upsell {
 		 * @param string $url URL.
 		 */
 		return (string) apply_filters( RAPLS_CN_PREFIX . 'pro_url', $url );
+	}
+
+	/**
+	 * Tag a raplsworks.com link so a visit from inside the plugin can be told
+	 * apart in the site's analytics. Nothing is sent: the tags are part of the
+	 * link the administrator chooses to follow, and name only where it sits.
+	 * Only for raplsworks.com -- never WordPress.org, GitHub or anyone else.
+	 *
+	 * @param string $url     raplsworks.com URL (an existing query string is kept).
+	 * @param string $medium  Where the link sits: settings, plugin-row, ...
+	 * @param string $content Which of several links in the same place, if any.
+	 * @return string Unescaped; pass it through esc_url() on output.
+	 */
+	public static function utm_url( $url, $medium, $content = '' ) {
+		$args = array(
+			'utm_source'   => 'plugin',
+			'utm_medium'   => $medium,
+			'utm_campaign' => 'rapls-copy-notice',
+		);
+		if ( '' !== $content ) {
+			$args['utm_content'] = $content;
+		}
+		return add_query_arg( $args, $url );
 	}
 
 	/**
