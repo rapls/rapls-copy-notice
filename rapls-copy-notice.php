@@ -3,7 +3,7 @@
  * Plugin Name:       Rapls Copy Notice
  * Plugin URI:        https://raplsworks.com/plugins/rapls-copy-notice/
  * Description:       Detects when visitors copy text from your posts and tells you by email. Lightweight copy notification and copy tracking; the plugin itself calls no outside service, and email goes out through your site's mail setup.
- * Version:           1.3.20
+ * Version:           1.3.21
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Rapls Works
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RAPLS_CN_VERSION', '1.3.20' );
+define( 'RAPLS_CN_VERSION', '1.3.21' );
 define( 'RAPLS_CN_FILE', __FILE__ );
 define( 'RAPLS_CN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RAPLS_CN_URL', plugin_dir_url( __FILE__ ) );
